@@ -1,3 +1,4 @@
+
 name: Build IlmAlRaml APK
 
 on:
@@ -29,11 +30,11 @@ jobs:
         run: unzip -q IlmAlRaml-ready-for-cloud-build.zip
 
       - name: Build APK
-        working-directory: IlmAlRaml
+        working-directory: IlmAlRaml/IlmAlRaml
         run: gradle :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: IlmAlRaml-APK
-          path: IlmAlRaml/app/build/outputs/apk/debug/*.apk
+          path: IlmAlRaml/IlmAlRaml/app/build/outputs/apk/debug/*.apk
